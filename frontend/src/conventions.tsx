@@ -4,6 +4,7 @@ import { api, apiUrl } from './api'
 import type { Page, Profile } from './api'
 import { Feedback, Field, Paged, TableScroll, useAction, useData } from './ui'
 import { FinalReport } from './defenses'
+import { SignaturePad } from './SignaturePad'
 
 const labels = {
   BROUILLON: 'Brouillon', A_VALIDER: 'À valider', VALIDEE: 'Validée', SIGNEE: 'Signée',
@@ -310,6 +311,10 @@ function ConventionDetails({ id, profile }: { id: string; profile: Profile }) {
       {(panel === 'reject' || panel === 'cancel') && <ReasonForm label={panel === 'reject' ? 'Confirmer le refus' : 'Confirmer l’annulation'}
         busy={action.busy} run={body => mutate(panel, body)} />}
       {panel === 'supervisor' && <Assign convention={c} onSaved={refresh} />}
+      {canUpload && <SignaturePad key={c.documentSigneDisponible ? 'signed' : 'new'} busy={action.busy}
+        role={profile.role as 'ETUDIANT' | 'ENTREPRISE'}
+        pdfUrl={apiUrl(`${path}/${c.documentSigneDisponible ? 'signed-document' : 'pdf'}`)}
+        onSigned={data => mutate('signed-document', data)} />}
       {canUpload && <form className="inline-form" onSubmit={event => {
         event.preventDefault()
         mutate('signed-document', new FormData(event.currentTarget))

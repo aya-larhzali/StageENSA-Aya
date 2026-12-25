@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { api, apiUrl, ApiError } from './api'
+import { startPreferences } from './prefs'
 import type { AcademicYear, Account, Audit, Choice, Notice, Page, Profile, Role, Status } from './api'
 import { Feedback, Field, Loading, Paged, TableScroll, useAction, useData } from './ui'
 import { ApplicationsPage, OfferPage } from './internships'
@@ -513,3 +514,4 @@ function App() {
 }
 
 createRoot(document.getElementById('root')!).render(<App />)
+startPreferences()
