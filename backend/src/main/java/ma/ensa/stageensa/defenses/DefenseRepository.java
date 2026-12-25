@@ -195,7 +195,7 @@ class DefenseRepository {
     }
 
     boolean archived(Long year) {
-        return Boolean.TRUE.equals(jdbc.queryForObject("select cloturee from annee_universitaire where id=? for share",
+        return Boolean.TRUE.equals(jdbc.queryForObject("select cloturee from annee_universitaire where id=? lock in share mode",
                 Boolean.class, year));
     }
 
